@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIcon } from '@angular/material/icon';
 import { DataService } from '../shared/services/data.service';
@@ -11,9 +11,9 @@ import { DataService } from '../shared/services/data.service';
   styleUrl: './about.component.scss',
 })
 export class AboutComponent {
-  private data = inject(DataService);
-
   companies = toSignal(this.data.companies$, { initialValue: [] });
   talks = toSignal(this.data.talks$, { initialValue: [] });
   skills = toSignal(this.data.skills$, { initialValue: [] });
+
+  constructor(private readonly data: DataService) {}
 }

@@ -55,6 +55,7 @@ GitHub Actions (`.github/workflows/build_pr.yml`) runs on PRs to `staging`/`prod
 
 - **Dependencies:** Use exact versions for direct dependencies and dev dependencies. Keep `package.json` and `package-lock.json` in sync when updating them; `.npmrc` saves exact versions for npm installs.
 - **Change detection:** All components use `OnPush`. Keep template-visible async state in signals or explicitly mark the component for checking, and replace object or array inputs when their values change.
+- **Dependency injection:** Use constructor injection for class dependencies in components and services. Use `@Inject(...)` for tokens such as `DOCUMENT` and `PLATFORM_ID`. Tests use `TestBed.inject(...)` to retrieve dependencies from the test injector.
 - Components use `takeUntilDestroyed()` pattern for RxJS subscription cleanup
 - `NgOptimizedImage` used for performance-critical images
 - Pre-rendering routes must be kept in sync across `routes.base.txt` (static), `app-routing.module.ts`, and `sitemap.base.xml`. Blog detail entries in both the generated `routes.txt` and `src/sitemap.xml` come from `blogs.jsonl` automatically.

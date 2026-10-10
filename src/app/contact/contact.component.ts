@@ -2,6 +2,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { Clipboard } from '@angular/cdk/clipboard';
+import { NotificationService } from '../shared/services/notification.service';
 
 @Component({
   selector: 'app-contact',
@@ -13,9 +14,19 @@ import { Clipboard } from '@angular/cdk/clipboard';
 export class ContactComponent {
   readonly email: string = 'hi@shivamnagpal.dev';
 
-  constructor(private clipboard: Clipboard) {}
+  constructor(
+    private clipboard: Clipboard,
+    private notifications: NotificationService,
+  ) {}
 
   copyEmail() {
-    this.clipboard.copy(this.email);
+    const copied = this.clipboard.copy(this.email);
+    if (copied) {
+      this.notifications.success('Email address copied.');
+    } else {
+      this.notifications.error(
+        'Could not copy. Please copy the address manually.',
+      );
+    }
   }
 }
