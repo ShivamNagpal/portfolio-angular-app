@@ -1,5 +1,4 @@
-import { DOCUMENT } from '@angular/common';
-import { inject, Injectable } from '@angular/core';
+import { Inject, Injectable, DOCUMENT } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
 const SITE_NAME = 'Shivam Nagpal';
@@ -13,13 +12,16 @@ export interface SeoMetadata {
   url: string;
   type?: 'website' | 'article';
   ogImage?: string;
+  noindex?: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
 export class SeoService {
-  private title = inject(Title);
-  private meta = inject(Meta);
-  private document = inject(DOCUMENT);
+  constructor(
+    private readonly title: Title,
+    private readonly meta: Meta,
+    @Inject(DOCUMENT) private readonly document: Document,
+  ) {}
 
   setMeta(metadata: SeoMetadata): void {
     const isHome = metadata.title === 'Home';
@@ -35,6 +37,11 @@ export class SeoService {
 
     this.title.setTitle(fullTitle);
     this.meta.updateTag({ name: 'description', content: metadata.description });
+    if (metadata.noindex) {
+      this.meta.updateTag({ name: 'robots', content: 'noindex' });
+    } else {
+      this.meta.removeTag('name="robots"');
+    }
     this.meta.updateTag({ property: 'og:title', content: fullTitle });
     this.meta.updateTag({
       property: 'og:description',
@@ -76,7 +83,11 @@ export class SeoService {
   // Canonical / og:url must match the sitemap to avoid Search Console flagging
   // pages as "Page with redirect".
   private withTrailingSlash(absoluteUrl: string): string {
-    return absoluteUrl.endsWith('/') ? absoluteUrl : `${absoluteUrl}/`;
+    const url = new URL(absoluteUrl);
+    if (!url.pathname.endsWith('/')) {
+      url.pathname += '/';
+    }
+    return url.toString();
   }
 
   private setCanonical(absoluteUrl: string): void {

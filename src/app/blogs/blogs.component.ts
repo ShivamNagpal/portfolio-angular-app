@@ -1,4 +1,9 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NgOptimizedImage, DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -9,16 +14,12 @@ import { filterAndSortByTags, uniqueTags } from '../shared/utils/tag-filter';
 
 @Component({
   selector: 'app-blogs',
-  standalone: true,
   imports: [NgOptimizedImage, DatePipe, RouterLink, TagFilterComponent],
   templateUrl: './blogs.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './blogs.component.scss',
 })
 export class BlogsComponent {
-  private data = inject(DataService);
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
-
   manifest = toSignal(this.data.blogsManifest$, { initialValue: null });
 
   currentPage = toSignal(
@@ -47,6 +48,12 @@ export class BlogsComponent {
     const total = this.manifest()?.totalPages ?? 1;
     return Array.from({ length: total }, (_, i) => i + 1);
   });
+
+  constructor(
+    private readonly data: DataService,
+    private readonly route: ActivatedRoute,
+    private readonly router: Router,
+  ) {}
 
   onSelectedTagsChange(tags: string[]) {
     this.selectedTags.set(tags);

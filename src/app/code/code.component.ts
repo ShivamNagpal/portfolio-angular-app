@@ -1,4 +1,9 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map, switchMap } from 'rxjs';
@@ -9,16 +14,12 @@ import { filterAndSortByTags, uniqueTags } from '../shared/utils/tag-filter';
 
 @Component({
   selector: 'app-code',
-  standalone: true,
   imports: [MatIcon, TagFilterComponent],
   templateUrl: './code.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './code.component.scss',
 })
 export class CodeComponent {
-  private data = inject(DataService);
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
-
   manifest = toSignal(this.data.projectsManifest$, { initialValue: null });
 
   currentPage = toSignal(
@@ -47,6 +48,12 @@ export class CodeComponent {
     const total = this.manifest()?.totalPages ?? 1;
     return Array.from({ length: total }, (_, i) => i + 1);
   });
+
+  constructor(
+    private readonly data: DataService,
+    private readonly route: ActivatedRoute,
+    private readonly router: Router,
+  ) {}
 
   onSelectedTagsChange(tags: string[]) {
     this.selectedTags.set(tags);

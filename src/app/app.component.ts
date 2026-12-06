@@ -1,4 +1,9 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  OnInit,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
@@ -8,12 +13,16 @@ import { SeoService } from './shared/services/seo.service';
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class AppComponent implements OnInit {
-  private router = inject(Router);
-  private activatedRoute = inject(ActivatedRoute);
-  private seo = inject(SeoService);
-  private destroyRef = inject(DestroyRef);
+  constructor(
+    private readonly router: Router,
+    private readonly activatedRoute: ActivatedRoute,
+    private readonly seo: SeoService,
+    private readonly destroyRef: DestroyRef,
+  ) {}
 
   ngOnInit(): void {
     this.router.events
@@ -38,6 +47,7 @@ export class AppComponent implements OnInit {
       title: data['title'],
       description: data['description'] ?? '',
       url: this.router.url,
+      noindex: data['noindex'] === true,
     });
 
     // Routes other than home/blog-detail don't carry structured data

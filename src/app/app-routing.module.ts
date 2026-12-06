@@ -66,6 +66,19 @@ export const routes: Routes = [
       description: 'Get in touch — email or schedule a call.',
     },
   },
+  // Keep last so dynamic routes can handle URLs without prerendered HTML.
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./not-found/not-found.component').then(
+        (m) => m.NotFoundComponent,
+      ),
+    data: {
+      title: 'Page not found',
+      description: 'The requested page could not be found.',
+      noindex: true,
+    },
+  },
 ];
 
 @NgModule({

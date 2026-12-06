@@ -3,23 +3,21 @@ import {
   ElementRef,
   EventEmitter,
   HostListener,
-  inject,
   Input,
   Output,
   signal,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-tag-filter',
-  standalone: true,
   imports: [MatIcon],
   templateUrl: './tag-filter.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './tag-filter.component.scss',
 })
 export class TagFilterComponent {
-  private host = inject(ElementRef<HTMLElement>);
-
   @Input() availableTags: string[] = [];
   @Input() label = 'Filter by tag';
 
@@ -27,6 +25,8 @@ export class TagFilterComponent {
 
   isOpen = signal(false);
   selected = signal<Set<string>>(new Set());
+
+  constructor(private readonly host: ElementRef<HTMLElement>) {}
 
   get selectedCount() {
     return this.selected().size;
