@@ -1,6 +1,5 @@
 import {
   Component,
-  inject,
   Input,
   signal,
   ChangeDetectionStrategy,
@@ -18,11 +17,11 @@ import { VideoItem } from '../../../data/interfaces';
   styleUrl: './video-card.component.scss',
 })
 export class VideoCardComponent {
-  private sanitizer = inject(DomSanitizer);
-
   @Input({ required: true }) video!: VideoItem;
   isPlaying = signal(false);
   embedUrl = signal<SafeResourceUrl | null>(null);
+
+  constructor(private readonly sanitizer: DomSanitizer) {}
 
   play() {
     const url = `https://www.youtube.com/embed/${this.video.id}?autoplay=1`;

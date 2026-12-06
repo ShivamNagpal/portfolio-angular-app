@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { map, Observable, of, shareReplay, switchMap } from 'rxjs';
 import {
   BlogPost,
@@ -14,8 +14,6 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class DataService {
-  private http = inject(HttpClient);
-
   // Flat-array data types (small, capped — fetched once, cached forever)
   readonly companies$: Observable<Company[]> = this.fetchOnce<Company[]>(
     '/assets/data/companies.json',
@@ -44,6 +42,8 @@ export class DataService {
   private blogPages = new Map<number, Observable<BlogPost[]>>();
   private videoPages = new Map<number, Observable<VideoItem[]>>();
   private projectPages = new Map<number, Observable<Project[]>>();
+
+  constructor(private readonly http: HttpClient) {}
 
   getBlogsPage(page: number): Observable<BlogPost[]> {
     return this.getPage(this.blogPages, 'blogs', page);

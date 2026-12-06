@@ -27,6 +27,7 @@ $portfolio-angular-app-theme: mat.define-theme(
 :root {
   @include mat.core-theme($portfolio-angular-app-theme);
   @include mat.icon-theme($portfolio-angular-app-theme);
+  @include mat.snack-bar-theme($portfolio-angular-app-theme);
   --color-primary: 17 24 39;
 }
 
@@ -40,6 +41,42 @@ $portfolio-angular-app-theme: mat.define-theme(
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+// Notifications render in Material's global overlay, outside page components.
+.app-notification {
+  @include mat.snack-bar-overrides(
+    (
+      container-shape: 12px,
+    )
+  );
+}
+
+.app-notification--success {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: #14532d,
+      supporting-text-color: #f0fdf4,
+    )
+  );
+}
+
+.app-notification--error {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: #7f1d1d,
+      supporting-text-color: #fef2f2,
+    )
+  );
+}
+
+.app-notification--info {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: #1e3a8a,
+      supporting-text-color: #eff6ff,
+    )
+  );
+}
 
 body {
   margin: 0;

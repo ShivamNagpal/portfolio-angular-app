@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NgOptimizedImage } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
@@ -14,8 +14,6 @@ import { DataService } from '../../../shared/services/data.service';
   styleUrl: './featured-cards.component.scss',
 })
 export class FeaturedCardsComponent {
-  private data = inject(DataService);
-
   featuredProject = toSignal(
     this.data
       .getProjectsPage(1)
@@ -33,4 +31,6 @@ export class FeaturedCardsComponent {
     this.data.getBlogsPage(1).pipe(map((b) => (b.length > 0 ? b[0] : null))),
     { initialValue: null },
   );
+
+  constructor(private readonly data: DataService) {}
 }

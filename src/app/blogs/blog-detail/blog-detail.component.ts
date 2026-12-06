@@ -1,7 +1,6 @@
 import {
   Component,
   DestroyRef,
-  inject,
   OnInit,
   signal,
   ChangeDetectionStrategy,
@@ -25,14 +24,16 @@ import { DataService } from '../../shared/services/data.service';
   styleUrl: './blog-detail.component.scss',
 })
 export class BlogDetailComponent implements OnInit {
-  private route = inject(ActivatedRoute);
-  private seo = inject(SeoService);
-  private data = inject(DataService);
-  private destroyRef = inject(DestroyRef);
-
   readonly slug: string = this.route.snapshot.paramMap.get('slug') ?? '';
   post = signal<BlogPost | null>(null);
   readingMinutes = signal<number | null>(null);
+
+  constructor(
+    private readonly route: ActivatedRoute,
+    private readonly seo: SeoService,
+    private readonly data: DataService,
+    private readonly destroyRef: DestroyRef,
+  ) {}
 
   ngOnInit(): void {
     this.data

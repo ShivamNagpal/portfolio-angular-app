@@ -51,4 +51,43 @@ describe('AppComponent', () => {
       fixture.nativeElement.querySelector('a[href="/about"]').classList,
     ).toContain('active');
   });
+
+  it('renders unknown paths and recovers to Home without retaining noindex', async () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/missing/nested-page?source=test');
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const host: HTMLElement = fixture.nativeElement;
+    expect(router.url).toBe('/missing/nested-page?source=test');
+    expect(host.querySelector('app-not-found h1')?.textContent).toContain(
+      'Page not found',
+    );
+    expect(document.title).toBe('Page not found · Shivam Nagpal');
+    expect(
+      document.querySelector('meta[name="robots"]')?.getAttribute('content'),
+    ).toBe('noindex');
+
+    host.querySelector<HTMLAnchorElement>('app-not-found a[href="/"]')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(router.url).toBe('/');
+    expect(host.querySelector('app-home')).toBeTruthy();
+    expect(host.querySelector('app-not-found')).toBeNull();
+    expect(document.querySelector('meta[name="robots"]')).toBeNull();
+  });
+
+  it('matches dynamic blog slugs before the wildcard without requiring a prerendered route entry', async () => {
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/blogs/published-after-build');
+
+    const blogRoute = router.routerState.snapshot.root.firstChild;
+    expect(blogRoute?.routeConfig?.path).toBe('blogs/:slug');
+    expect(blogRoute?.paramMap.get('slug')).toBe('published-after-build');
+  });
 });

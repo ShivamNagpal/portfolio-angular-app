@@ -93,4 +93,60 @@ describe('SeoService', () => {
     const og = meta.getTag('property="og:url"');
     expect(og?.content).toBe('https://shivamnagpal.dev/blogs/my-post/');
   });
+
+  it('normalizes the pathname while preserving pagination and query values', () => {
+    const cases = [
+      { url: '/blogs?page=2', expected: '/blogs/?page=2' },
+      { url: '/blogs/?page=2', expected: '/blogs/?page=2' },
+      { url: '/?page=2', expected: '/?page=2' },
+      { url: '/blogs?next=/code/', expected: '/blogs/?next=/code/' },
+      {
+        url: '/blogs?next=%2Fcode%2F&tag=Backend%20Engineering',
+        expected: '/blogs/?next=%2Fcode%2F&tag=Backend%20Engineering',
+      },
+    ];
+
+    for (const { url, expected } of cases) {
+      service.setMeta({ title: 'Blog', description: 'd', url });
+
+      expectCanonicalAndOpenGraphUrl(
+        `https://shivamnagpal.dev${expected}`,
+        url,
+      );
+    }
+  });
+
+  it('normalizes fragment and absolute URLs without adding extra pathname slashes', () => {
+    const cases = [
+      { url: '/about/', expected: 'https://shivamnagpal.dev/about/' },
+      {
+        url: '/about#experience',
+        expected: 'https://shivamnagpal.dev/about/#experience',
+      },
+      {
+        url: '/about#experience/',
+        expected: 'https://shivamnagpal.dev/about/#experience/',
+      },
+      {
+        url: 'https://shivamnagpal.dev/blogs/my-post?page=2#results',
+        expected: 'https://shivamnagpal.dev/blogs/my-post/?page=2#results',
+      },
+    ];
+
+    for (const { url, expected } of cases) {
+      service.setMeta({ title: 'About', description: 'd', url });
+
+      expectCanonicalAndOpenGraphUrl(expected, url);
+    }
+  });
+
+  function expectCanonicalAndOpenGraphUrl(expected: string, context: string) {
+    const canonical = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    );
+    expect(canonical?.href).withContext(context).toBe(expected);
+    expect(meta.getTag('property="og:url"')?.content)
+      .withContext(context)
+      .toBe(expected);
+  }
 });

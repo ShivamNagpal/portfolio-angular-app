@@ -1,6 +1,7 @@
 <nav
   [ngClass]="{ 'h-full': isOpen(), fixed: isOpen(), relative: !isOpen() }"
   class="nav-bar bg-primary w-full sm:h-auto sm:relative shadow-xl z-[999]"
+  (document:keydown.escape)="closeNavBar(menuToggle)"
 >
   <div
     class="px-8 sm:px-16 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between"
@@ -17,9 +18,11 @@
 
       <div class="flex-1 sm:hidden flex justify-end">
         <button
+          #menuToggle
           class="leading-[0]"
           (click)="toggleNavBar()"
           [attr.aria-label]="isOpen() ? 'Close menu' : 'Open menu'"
+          [attr.aria-expanded]="isOpen()"
         >
           <mat-icon class="text-white">
             {{ isOpen() ? "close" : "menu" }}
@@ -40,7 +43,7 @@
             [routerLink]="item.path"
             routerLinkActive="active"
             ariaCurrentWhenActive="page"
-            [routerLinkActiveOptions]="{ exact: true }"
+            [routerLinkActiveOptions]="item.match"
             (click)="closeNavBar()"
           >
             {{ item.name }}
