@@ -28,7 +28,10 @@ $portfolio-angular-app-theme: mat.define-theme(
   @include mat.core-theme($portfolio-angular-app-theme);
   @include mat.icon-theme($portfolio-angular-app-theme);
   @include mat.snack-bar-theme($portfolio-angular-app-theme);
-  --color-primary: 17 24 39;
+  // Shared background colors; space-separated RGB channels support opacity.
+  --color-page: 3 7 18;
+  --color-surface: 17 24 39;
+  --color-card: 107 114 128;
 }
 
 // Comment out the line below if you want to use the pre-defined typography utility classes.
@@ -41,6 +44,33 @@ $portfolio-angular-app-theme: mat.define-theme(
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+// Heading roles define typography; templates own colors, alignment, and spacing.
+@layer components {
+  .heading-display {
+    @apply text-5xl sm:text-6xl font-bold leading-none sm:leading-none break-words;
+  }
+
+  .heading-page {
+    @apply text-3xl sm:text-4xl font-bold leading-tight sm:leading-tight break-words;
+  }
+
+  .heading-section {
+    @apply text-2xl sm:text-3xl font-bold leading-tight sm:leading-tight break-words;
+  }
+
+  .heading-card {
+    @apply text-xl font-semibold leading-snug break-words;
+  }
+
+  .heading-subsection {
+    @apply text-lg font-semibold leading-snug break-words;
+  }
+
+  .heading-label {
+    @apply text-xs font-semibold leading-normal uppercase tracking-wider break-words;
+  }
+}
 
 // Notifications render in Material's global overlay, outside page components.
 .app-notification {
@@ -98,20 +128,28 @@ body {
   h1,
   h2,
   h3,
-  h4 {
-    @apply text-white font-bold mt-8 mb-3;
+  h4,
+  h5,
+  h6 {
+    @apply text-white mt-8 mb-3;
   }
   h1 {
-    @apply text-3xl;
+    @apply heading-page;
   }
   h2 {
-    @apply text-2xl;
+    @apply heading-section;
   }
   h3 {
-    @apply text-xl;
+    @apply heading-card;
   }
   h4 {
-    @apply text-lg;
+    @apply heading-subsection;
+  }
+  h5 {
+    @apply text-base font-semibold leading-snug break-words;
+  }
+  h6 {
+    @apply text-sm font-semibold leading-snug break-words;
   }
   p {
     @apply my-4;
@@ -145,7 +183,7 @@ body {
     @apply bg-gray-800 text-gray-100 px-1.5 py-0.5 rounded text-sm font-mono;
   }
   pre {
-    @apply bg-gray-900 text-gray-100 p-4 rounded-xl overflow-x-auto my-6;
+    @apply bg-surface text-gray-100 p-4 rounded-xl overflow-x-auto my-6;
   }
   pre code {
     @apply bg-transparent p-0;

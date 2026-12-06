@@ -31,7 +31,9 @@ Both outputs are gitignored. At build time, every listed route in `routes.txt` i
 
 **SSR (unused in prod):** `server.ts` runs an Express server using Angular's `CommonEngine`. The SSR module is `app.module.server.ts`. Production hosting on Cloudflare uses the pre-rendered static output, not this server.
 
-**Styling:** Global theme in `src/styles.scss` combines Angular Material (Azure/Blue palette) with Tailwind CSS. Components use Tailwind utility classes extensively. Custom `primary` color defined via CSS variable in `tailwind.config.js`.
+**Styling:** Global theme in `src/styles.scss` combines Angular Material (Azure/Blue palette) with Tailwind CSS. Components use Tailwind utility classes extensively. Shared background colors use `page`, `surface`, and `card` tokens defined as RGB channel variables in `src/styles.scss` and mapped in `tailwind.config.js`. Use `bg-page` for page backgrounds, `bg-surface` for solid panels, and `bg-card/30` for translucent cards. Foreground, interaction, and status colors retain their existing palette utilities or Material theme overrides.
+
+**Typography:** Shared heading roles (`heading-display`, `heading-page`, `heading-section`, `heading-card`, `heading-subsection`, `heading-label`) are defined in the `@layer components` block in `src/styles.scss`. Choose heading tags for document hierarchy and roles for visual appearance. Keep colors, alignment, and spacing on the element. Markdown headings reuse this scale inside `.markdown-body`.
 
 **Responsive design:** All pages must work on both desktop and mobile. Use Tailwind responsive breakpoints (`sm:`, `md:`, `lg:`, `xl:`) — never build desktop-only layouts.
 
