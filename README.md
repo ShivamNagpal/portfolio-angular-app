@@ -39,6 +39,10 @@ Production serves the static output on Cloudflare Pages. Preserve its SPA fallba
 
 The final Angular `**` route renders the Page not found component for unmatched URLs and sets `noindex`, which is cleared when navigating to a valid page. This error route is a pattern rather than a published content URL, so it has no entry in the prerender list or sitemap. A root `404.html` would disable Cloudflare's default SPA fallback; deployed HTTP status handling is separate from this application-level error page. See [Cloudflare's serving behavior](https://developers.cloudflare.com/pages/configuration/serving-pages/#single-page-application-spa-rendering).
 
+## Logo and icons
+
+The logo is `src/assets/brand/logo.svg`. After changing it, run `npm run build-brand` to regenerate the white nav-bar logo, the favicons and the Apple touch icon, and commit the results. The script needs Google Chrome (set `CHROME_BIN` if it isn't in the default macOS location) and macOS's `sips`.
+
 ## Notifications
 
 Inject the root `NotificationService` from `src/app/shared/services/notification.service.ts` in pages or services. Use `success(message)`, `error(message)`, `info(message)`, or `show({ message, kind, durationMs })`. Notification presentation is registered globally through Angular Material and `src/styles.scss`.

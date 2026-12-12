@@ -82,3 +82,16 @@ GitHub Actions (`.github/workflows/build_pr.yml`) runs on PRs to `staging`/`prod
 - **Dynamic routes** (e.g. `/blogs/:slug`) set their metadata in their own component on `ngOnInit` using `SeoService.setMeta(...)`.
 - **JSON-LD structured data**: a single `<script id="json-ld" type="application/ld+json">` element in `src/index.html` is populated via `SeoService.setStructuredData(...)`. Currently set on `/` (Person) and `/blogs/:slug` (BlogPosting). Other routes call `setStructuredData(null)` to clear it.
 - **Default OG image**: `src/assets/og-image.png` (1200×630 PNG, branded). Wired into `index.html` and the SeoService default. **The PNG must exist** for shared-link previews to render — provide it manually.
+
+## Logo and icons
+
+- **The logo** is `src/assets/brand/logo.svg`: an S in two halves on a 100 × 100 grid. The top half (gray-900 `#111827`) ends in a point that fits a notch in the bottom half (sky-600 `#0284C7`), like a request handed from one service to the next. It is the single source for every icon file.
+- **Icon files** are generated from it by `npm run build-brand` (`scripts/build-brand.js`; headless Chrome + macOS `sips`):
+  - `src/assets/brand/logo-white.svg`: white over sky-400 `#38BDF8`, for dark backgrounds. The nav bar shows it beside the wordmark as a decorative image (`alt=""`).
+  - `src/assets/brand/favicon.svg`: the dark logo on a gray-900 rounded tile, readable on light and dark browser tabs
+  - `src/assets/brand/apple-touch-icon.png`: 180×180, the same tile without rounding, since iOS rounds it
+  - `src/favicon.ico`: 16 and 32 px of the tile
+
+  The outputs are committed; rerun the script when `logo.svg` changes. It isn't part of `npm run build`.
+
+- Keep the logo's tile dark, never yellow: a bold S in a yellow square already belongs to another brand.
