@@ -10,7 +10,9 @@ module.exports = {
     },
     extend: {
       colors: {
-        primary: "rgb(var(--color-primary) / <alpha-value>)",
+        page: "rgb(var(--color-page) / <alpha-value>)",
+        surface: "rgb(var(--color-surface) / <alpha-value>)",
+        card: "rgb(var(--color-card) / <alpha-value>)",
       },
     },
   },

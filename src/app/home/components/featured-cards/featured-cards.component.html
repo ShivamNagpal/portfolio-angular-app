@@ -1,5 +1,5 @@
 <section class="max-w-6xl mx-auto px-6 sm:px-8 py-16">
-  <h2 class="text-3xl font-bold text-white text-center mb-12">
+  <h2 class="heading-section text-white text-center mb-12">
     What I'm Working On
   </h2>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -7,12 +7,12 @@
     @if (featuredProject(); as project) {
       <a
         routerLink="/code"
-        class="bg-gray-500 bg-opacity-30 backdrop-blur rounded-2xl p-6 flex flex-col h-full transition hover:-translate-y-0.5 hover:shadow-xl"
+        class="bg-card/30 backdrop-blur rounded-2xl p-6 flex flex-col h-full transition hover:-translate-y-0.5 hover:shadow-xl"
       >
         <mat-icon class="text-white text-3xl !w-auto !h-auto mb-4">
           code
         </mat-icon>
-        <h3 class="text-xl font-bold text-white mb-2">Featured Project</h3>
+        <h3 class="heading-card text-white mb-2">Featured Project</h3>
         <p class="text-gray-300 mb-2">{{ project.title }}</p>
         <p class="text-gray-400 text-sm mb-4 flex-1">
           {{ project.summary }}
@@ -28,12 +28,12 @@
       </a>
     } @else {
       <div
-        class="bg-gray-500 bg-opacity-30 backdrop-blur rounded-2xl p-6 flex flex-col h-full"
+        class="bg-card/30 backdrop-blur rounded-2xl p-6 flex flex-col h-full"
       >
         <mat-icon class="text-white text-3xl !w-auto !h-auto mb-4">
           code
         </mat-icon>
-        <h3 class="text-xl font-bold text-white mb-2">Featured Project</h3>
+        <h3 class="heading-card text-white mb-2">Featured Project</h3>
         <p class="text-gray-500 italic">Coming Soon</p>
       </div>
     }
@@ -42,12 +42,12 @@
     @if (latestVideo(); as video) {
       <a
         routerLink="/videos"
-        class="bg-gray-500 bg-opacity-30 backdrop-blur rounded-2xl p-6 flex flex-col h-full transition hover:-translate-y-0.5 hover:shadow-xl"
+        class="bg-card/30 backdrop-blur rounded-2xl p-6 flex flex-col h-full transition hover:-translate-y-0.5 hover:shadow-xl"
       >
         <mat-icon class="text-white text-3xl !w-auto !h-auto mb-4">
           play_circle
         </mat-icon>
-        <h3 class="text-xl font-bold text-white mb-2">Latest Video</h3>
+        <h3 class="heading-card text-white mb-2">Latest Video</h3>
         <div class="rounded-lg overflow-hidden mb-3">
           <img
             ngSrc="https://img.youtube.com/vi/{{ video.id }}/mqdefault.jpg"
@@ -64,12 +64,12 @@
       </a>
     } @else {
       <div
-        class="bg-gray-500 bg-opacity-30 backdrop-blur rounded-2xl p-6 flex flex-col h-full"
+        class="bg-card/30 backdrop-blur rounded-2xl p-6 flex flex-col h-full"
       >
         <mat-icon class="text-white text-3xl !w-auto !h-auto mb-4">
           play_circle
         </mat-icon>
-        <h3 class="text-xl font-bold text-white mb-2">Latest Video</h3>
+        <h3 class="heading-card text-white mb-2">Latest Video</h3>
         <p class="text-gray-500 italic">Coming Soon</p>
       </div>
     }
@@ -78,12 +78,12 @@
     @if (latestBlog(); as post) {
       <a
         [routerLink]="['/blogs', post.slug]"
-        class="bg-gray-500 bg-opacity-30 backdrop-blur rounded-2xl p-6 flex flex-col h-full transition hover:-translate-y-0.5 hover:shadow-xl"
+        class="bg-card/30 backdrop-blur rounded-2xl p-6 flex flex-col h-full transition hover:-translate-y-0.5 hover:shadow-xl"
       >
         <mat-icon class="text-white text-3xl !w-auto !h-auto mb-4">
           article
         </mat-icon>
-        <h3 class="text-xl font-bold text-white mb-2">Latest Blog</h3>
+        <h3 class="heading-card text-white mb-2">Latest Blog</h3>
         <p class="text-gray-300 mb-2">{{ post.title }}</p>
         <p class="text-gray-400 text-sm flex-1">{{ post.summary }}</p>
         <span class="text-blue-400 text-sm mt-auto pt-2">
@@ -92,12 +92,12 @@
       </a>
     } @else {
       <div
-        class="bg-gray-500 bg-opacity-30 backdrop-blur rounded-2xl p-6 flex flex-col h-full"
+        class="bg-card/30 backdrop-blur rounded-2xl p-6 flex flex-col h-full"
       >
         <mat-icon class="text-white text-3xl !w-auto !h-auto mb-4">
           article
         </mat-icon>
-        <h3 class="text-xl font-bold text-white mb-2">Latest Blog</h3>
+        <h3 class="heading-card text-white mb-2">Latest Blog</h3>
         <p class="text-gray-500 italic">Coming Soon</p>
         <p class="text-gray-600 text-sm mt-2">
           Stay tuned for articles on distributed systems and backend

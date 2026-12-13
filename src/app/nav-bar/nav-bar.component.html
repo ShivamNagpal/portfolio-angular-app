@@ -1,6 +1,6 @@
 <nav
   [ngClass]="{ 'h-full': isOpen(), fixed: isOpen(), relative: !isOpen() }"
-  class="nav-bar bg-primary w-full sm:h-auto sm:relative shadow-xl z-[999]"
+  class="nav-bar bg-surface w-full sm:h-auto sm:relative shadow-xl z-[999]"
   (document:keydown.escape)="closeNavBar(menuToggle)"
 >
   <div

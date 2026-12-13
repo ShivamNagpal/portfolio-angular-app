@@ -43,6 +43,35 @@ The final Angular `**` route renders the Page not found component for unmatched 
 
 The logo is `src/assets/brand/logo.svg`. After changing it, run `npm run build-brand` to regenerate the white nav-bar logo, the favicons and the Apple touch icon, and commit the results. The script needs Google Chrome (set `CHROME_BIN` if it isn't in the default macOS location) and macOS's `sips`.
 
+## Background colors
+
+Shared background colors are defined once as space-separated RGB channels in `src/styles.scss` and exposed through `theme.extend.colors` in `tailwind.config.js`:
+
+| Token     | Value         | Usage                                                                  |
+| --------- | ------------- | ---------------------------------------------------------------------- |
+| `page`    | `3 7 18`      | `bg-page` for page sections and the footer                             |
+| `surface` | `17 24 39`    | `bg-surface` for the navbar, dropdown panels, and Markdown code blocks |
+| `card`    | `107 114 128` | `bg-card/30` for translucent content cards                             |
+
+Use these tokens for those background roles so a later palette change can be made centrally. Opacity modifiers such as `/30` work through Tailwind's `<alpha-value>` mapping. Text, control states, and semantic status colors use their existing utilities or Material theme overrides.
+
+## Heading typography
+
+Heading roles are defined in the `@layer components` block in `src/styles.scss`. Choose the HTML heading level for the document outline and choose a role for its appearance:
+
+| Class                | Below 640 px | From 640 px | Weight | Line height | Usage                           |
+| -------------------- | ------------ | ----------- | ------ | ----------- | ------------------------------- |
+| `heading-display`    | 48 px        | 60 px       | 700    | 1           | Homepage name                   |
+| `heading-page`       | 30 px        | 36 px       | 700    | 1.25        | Page, article, and error titles |
+| `heading-section`    | 24 px        | 30 px       | 700    | 1.25        | Major section titles            |
+| `heading-card`       | 20 px        | 20 px       | 600    | 1.375       | Card headings                   |
+| `heading-subsection` | 18 px        | 18 px       | 600    | 1.375       | Compact subsection headings     |
+| `heading-label`      | 12 px        | 12 px       | 600    | 1.5         | Uppercase section labels        |
+
+Sizes use Tailwind's rem-based scale; pixel equivalents assume a 16 px root size. Responsive roles explicitly retain their line height at the `sm` breakpoint. Roles include word wrapping; colors, alignment, and margins remain on the individual elements. For example, use `<h1 class="heading-page text-white mb-2">About</h1>`.
+
+Markdown headings are scoped under `.markdown-body`: `h1` through `h4` reuse the page, section, card, and subsection roles. The smaller `h5` and `h6` styles are centralized there at 16 px and 14 px with semibold weight and snug line height.
+
 ## Notifications
 
 Inject the root `NotificationService` from `src/app/shared/services/notification.service.ts` in pages or services. Use `success(message)`, `error(message)`, `info(message)`, or `show({ message, kind, durationMs })`. Notification presentation is registered globally through Angular Material and `src/styles.scss`.

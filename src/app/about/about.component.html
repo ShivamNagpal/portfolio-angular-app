@@ -1,7 +1,7 @@
-<div class="min-h-screen bg-gray-950 px-4 sm:px-8 py-12">
+<div class="min-h-screen bg-page px-4 sm:px-8 py-12">
   <div class="max-w-4xl mx-auto">
     <header class="mb-10">
-      <h1 class="text-3xl font-bold text-white mb-4">About</h1>
+      <h1 class="heading-page text-white mb-4">About</h1>
       <div class="space-y-4 text-gray-300 leading-relaxed">
         <p>
           I'm a backend and distributed-systems engineer with 6+ years of
@@ -64,9 +64,7 @@
 
     <!-- Where I've worked -->
     <section class="mb-14">
-      <h2 class="text-xs text-gray-400 uppercase tracking-wider mb-3">
-        Where I've worked
-      </h2>
+      <h2 class="heading-label text-gray-400 mb-3">Where I've worked</h2>
       <div class="flex flex-wrap gap-2">
         @for (company of companies(); track company.name) {
           <span
@@ -92,13 +90,11 @@
 
     <!-- Tech stack -->
     <section class="mb-14">
-      <h2 class="text-xs text-gray-400 uppercase tracking-wider mb-4">
-        Tech Stack
-      </h2>
+      <h2 class="heading-label text-gray-400 mb-4">Tech Stack</h2>
       <div class="space-y-4">
         @for (group of skills(); track group.category) {
           <div>
-            <h3 class="text-sm text-gray-300 font-semibold mb-2">
+            <h3 class="heading-subsection text-gray-300 mb-2">
               {{ group.category }}
             </h3>
             <div class="flex flex-wrap gap-2">
@@ -117,12 +113,10 @@
 
     <!-- Talks -->
     <section>
-      <h2 class="text-xs text-gray-400 uppercase tracking-wider mb-3">Talks</h2>
+      <h2 class="heading-label text-gray-400 mb-3">Talks</h2>
       <ul class="space-y-3">
         @for (talk of talks(); track talk.title) {
-          <li
-            class="bg-gray-500 bg-opacity-30 backdrop-blur rounded-xl px-4 py-3"
-          >
+          <li class="bg-card/30 backdrop-blur rounded-xl px-4 py-3">
             <div class="text-white font-bold text-sm">{{ talk.title }}</div>
             <div class="text-gray-400 text-xs mt-0.5">
               {{ talk.venue }}

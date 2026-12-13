@@ -1,7 +1,7 @@
-<div class="min-h-screen bg-gray-950 px-4 sm:px-8 py-12">
+<div class="min-h-screen bg-page px-4 sm:px-8 py-12">
   <div class="max-w-6xl mx-auto">
     <header class="mb-8">
-      <h1 class="text-3xl font-bold text-white mb-2">Blog</h1>
+      <h1 class="heading-page text-white mb-2">Blog</h1>
       <p class="text-gray-400">
         Notes on backend engineering, distributed systems, and the things I've
         learned shipping them.
@@ -25,7 +25,7 @@
       @for (post of filteredPosts(); track post.slug) {
         <a
           [routerLink]="['/blogs', post.slug]"
-          class="block bg-gray-500 bg-opacity-30 backdrop-blur rounded-2xl overflow-hidden flex flex-col transition hover:-translate-y-0.5 hover:shadow-xl"
+          class="block bg-card/30 backdrop-blur rounded-2xl overflow-hidden flex flex-col transition hover:-translate-y-0.5 hover:shadow-xl"
         >
           @if (post.coverImage) {
             <img
@@ -37,7 +37,7 @@
             />
           }
           <div class="p-6 flex flex-col gap-2 flex-1">
-            <h2 class="text-xl font-bold text-white">{{ post.title }}</h2>
+            <h2 class="heading-card text-white">{{ post.title }}</h2>
             @if (post.publishedDate) {
               <p class="text-gray-400 text-xs">
                 {{ post.publishedDate | date: "longDate" }}
