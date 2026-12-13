@@ -1,12 +1,11 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
-import { MatIcon } from '@angular/material/icon';
 import { FeaturedCardsComponent } from './components/featured-cards/featured-cards.component';
 import { SeoService } from '../shared/services/seo.service';
 
 @Component({
   selector: 'app-home',
-  imports: [NgOptimizedImage, MatIcon, FeaturedCardsComponent],
+  imports: [NgOptimizedImage, FeaturedCardsComponent],
   templateUrl: './home.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './home.component.scss',

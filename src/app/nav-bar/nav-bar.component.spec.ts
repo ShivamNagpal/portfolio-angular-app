@@ -39,6 +39,16 @@ describe('NavBarComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('shows the logo beside the wordmark, hidden from screen readers', () => {
+    const home: HTMLAnchorElement =
+      fixture.nativeElement.querySelector('a[href="/"]');
+    const logo = home.querySelector('img');
+
+    expect(logo?.getAttribute('src')).toBe('assets/brand/logo-white.svg');
+    expect(logo?.getAttribute('alt')).toBe('');
+    expect(home.textContent?.trim()).toBe('shivamnagpal.dev');
+  });
+
   it('opens and closes the mobile menu when clicked', () => {
     const button: HTMLButtonElement = fixture.nativeElement.querySelector(
       'button[aria-label="Open menu"]',
